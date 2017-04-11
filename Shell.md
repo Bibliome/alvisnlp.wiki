@@ -6,11 +6,11 @@
   * [The `-shell` command line option](#the--shell-command-line-option)
 * [How to interact with the shell](#how-to-interact-with-the-shell)
 * [Shell commands](#shell-commands)
-  * [`@query` expression](#query-expression)
-  * [`@move` expression](#move-expression)
+  * [`@query`](#query)
+  * [`@move`](#move)
   * [`@next`](#next)
   * [`@prev`](#prev)
-  * [`@features` \[expression\]](#features-expression)
+  * [`@features`](#features)
 
 
 # Introduction
@@ -93,14 +93,14 @@ expression query by default.\
 `expression` is the command's operand. The operand is optional or
 mandatory depending on the command.
 
-## `@query` expression
+## `@query`
 
 This command evaluates `expression` with the current context element and
 displays the result. AlvisNLP/ML tries its best to guess the most
 sensible evaluation type.\
 The `expression` operand is mandatory.
 
-## `@move` expression
+## `@move`
 
 This command evaluates `expression` as a list of elements and uses the
 first one as the context element for the following commands. When the
@@ -127,7 +127,7 @@ For the following commands, the shell uses the previous element from the
 result of the last `@move` command as the context element.\
 This command accepts no operand.
 
-## `@features` \[expression\]
+## `@features`
 
 This command evaluates `expression` as a list of elements and prints all
 features of each one.\

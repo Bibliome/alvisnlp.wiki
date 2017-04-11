@@ -1,13 +1,36 @@
-The plan file is an XML file that specifies the sequence of modules and
-their parameters.
+# Table of Contents
+
+* [The basics](#the-basics)
+* [Parameter value conversion](#parameter-value-conversion)
+** [[String](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.lang.String)](#stringhttpbibliomejouyinrafrdemoalvisnlpapiconvertersjavalangstring)
+** [[Integer](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.lang.Integer)](#integerhttpbibliomejouyinrafrdemoalvisnlpapiconvertersjavalanginteger)
+** [[Boolean](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.lang.Boolean)](#booleanhttpbibliomejouyinrafrdemoalvisnlpapiconvertersjavalangboolean)
+** [[SourceStream](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.streams.SourceStream) and [TargetStream](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.streams.TargetStream)](#sourcestreamhttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilstreamssourcestream-and-targetstreamhttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilstreamstargetstream)
+** [[File](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.io.File) , [InputFile](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.InputFile) , [InputDirectory](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.InputDirectory) , [OutputDirectory](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.OutputDirectory) , [OutputFile](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.OutputFile) , [ExecutableFile](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.ExecutableFile)](#filehttpbibliomejouyinrafrdemoalvisnlpapiconvertersjavaiofile--inputfilehttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilfilesinputfile--inputdirectoryhttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilfilesinputdirectory--outputdirectoryhttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilfilesoutputdirectory--outputfilehttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilfilesoutputfile--executablefilehttpbibliomejouyinrafrdemoalvisnlpapiconvertersorgbibliomeutilfilesexecutablefile)
+** [[Expression](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/alvisnlp.corpus.Expression)](#expressionhttpbibliomejouyinrafrdemoalvisnlpapiconvertersalvisnlpcorpusexpression)
+** [Arrays](#arrays)
+** [Mappings](#mappings)
+* [Sequences](#sequences)
+** [Plan-level parameters](#planlevel-parameters)
+* [More on parameters](#more-on-parameters)
+* [Command-line control](#commandline-control)
+** [`-param`](#param)
+** [`-xparam`](#xparam)
+** [`-feat`](#feat)
+** [`-entity`](#entity)
+** [`-environmentEntities`](#environmententities)
+
 
 # The basics
+
+The plan file is an XML file that specifies the sequence of modules and
+their parameters.
 
 The top-level tag of a plan file is `alvisnlp-plan`:
 
 ```xml
 <alvisnlp-plan id="foo">
-  ...
+...
 </alvisnlp>
 ```
 
@@ -18,15 +41,15 @@ Then, the `alvisnlp-plan` contains several `module` tags:
 
 ```xml
 <alvisnlp-plan id="foo">
-  <read class="TextFileReader">
-    ...
-  </read>
+<read class="TextFileReader">
+...
+</read>
 
-  <words class="WoSMig">
-    ...
-  </words>
+<words class="WoSMig">
+...
+</words>
 
-  ...
+...
 </alvisnlp>
 ```
 
@@ -40,14 +63,14 @@ values for the module:
 
 ```xml
 <alvisnlp-plan id="foo">
-  <read class="TextFileReader">
-    <sourcePath>...</sourcePath>
-    <sectionName>contents</sectionName>
-  </read>
+<read class="TextFileReader">
+<sourcePath>...</sourcePath>
+<sectionName>contents</sectionName>
+</read>
 
-  <words class="WoSMig"/>
+<words class="WoSMig"/>
 
-  ...
+...
 </alvisnlp>
 ```
 
@@ -110,7 +133,7 @@ the type:
 | `OutputDirectory`  | yes <sup>1</sup>          | directory <sup>1</sup>             | rwx <sup>1</sup>
 | `OutputFile`       | yes <sup>1</sup>          | directory or regular <sup>2</sup>  | rwx <sup>2</sup>
 | `ExecutableFile`   | yes             | regular                  | rx
-| `File`             | no              | regular <sup>3</sup>               | 
+| `File`             | no              | regular <sup>3</sup>               |
 
 <sup>1</sup> some ancestor must exist and be a writable directory\
 <sup>2</sup> if the file exists then it must be regular and writable, the
@@ -146,17 +169,17 @@ sequences):
 
 ```xml
 <alvisnlp-plan id="foo">
-  <read class="TextFileReader">
-    <sourcePath>...</sourcePath>
-    <sectionName>contents</sectionName>
-  </read>
+<read class="TextFileReader">
+<sourcePath>...</sourcePath>
+<sectionName>contents</sectionName>
+</read>
 
-  <segmentation>
-    <words class="WoSMig"/>
-    <sentences class="SeSMig"/>
-  </segmentation>
+<segmentation>
+<words class="WoSMig"/>
+<sentences class="SeSMig"/>
+</segmentation>
 
-  ...
+...
 </alvisnlp>
 ```
 
@@ -170,13 +193,13 @@ Plans can be reused inside other plans:
 
 ```xml
 <alvisnlp-plan id="foo">
-  <read class="TextFileReader">
-    <sourcePath>...</sourcePath>
-    <sectionName>contents</sectionName>
-  </read>
+<read class="TextFileReader">
+<sourcePath>...</sourcePath>
+<sectionName>contents</sectionName>
+</read>
 
-  <import file="/path/to/another/plan.xml"/>
-  ...
+<import file="/path/to/another/plan.xml"/>
+...
 </alvisnlp>
 ```
 
@@ -192,23 +215,23 @@ parameters when the plan is imported.
 A Plan-level parameter looks like this in `project_species.xml`:
 
 ```xml
-  <param name="speciesFile">
-    <alias module="project.species" param="dictFile" />
-  </param>
+<param name="speciesFile">
+<alias module="project.species" param="dictFile" />
+</param>
 
-  <project>
-    <species class="SimpleContentsProjector">
-      <!-- ... snip ... -->
-    </species>
-  </project>
+<project>
+<species class="SimpleContentsProjector">
+<!-- ... snip ... -->
+</species>
+</project>
 ```
 
 An import of this file could look like:
 
 ```xml
-  <import file="project_species.xml">
-    <speciesFile value="/bibdev/resources/..."/>
-  </import>
+<import file="project_species.xml">
+<speciesFile value="/bibdev/resources/..."/>
+</import>
 ```
 
 This will import the plan specified in `project_species.xml` and set the
@@ -241,7 +264,7 @@ command line.
 
 ## `-param`
 
-    alvisnlp -param MODULE PARAM VALUE
+alvisnlp -param MODULE PARAM VALUE
 
 The `-param` option sets the value of parameter `PARAM` in `MODULE`.
 `MODULE` is the identifier of a module specified in the plan. If the
@@ -252,7 +275,7 @@ the parameter tag.
 
 ## `-xparam`
 
-    alvisnlp -param MODULE PARAM XVALUE
+alvisnlp -param MODULE PARAM XVALUE
 
 The `-xparam` option behaves the same way as `-param` but it expects an
 XML tag instead of a string value. This option is useful if you want to
@@ -260,7 +283,7 @@ set parameters with conversion options.
 
 ## `-feat`
 
-    alvisnlp -feat KEY VALUE
+alvisnlp -feat KEY VALUE
 
 The `-feat` options adds a feature pair to the corpus before the
 processing starts. Expression parameters can get the value of this
@@ -268,13 +291,13 @@ feature to alter the behavior of the modules.
 
 ## `-entity`
 
-    alvisnlp -entity NAME REPLACEMENT
+alvisnlp -entity NAME REPLACEMENT
 
 This option defines an XML entity that is used when the plan file is
 parsed.
 
 ## `-environmentEntities`
 
-    alvisnlp -environmentEntities
+alvisnlp -environmentEntities
 
 This option defines an XML entity for each environment variable.

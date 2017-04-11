@@ -1,3 +1,4 @@
+
 /* CSS for website */
 
 .book.font-family-1 {
@@ -9,6 +10,7 @@ nav{
 }
 
 body{
+    background-color: #00FF00;
     font-family: Roboto !important;
     text-align: justify !important;
     text-justify: inter-word;    

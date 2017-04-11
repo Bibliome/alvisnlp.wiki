@@ -14,7 +14,7 @@
   * [Create annotation](#create-annotation)
   * [Remove annotations](#remove-annotations)
   * [Set annotation features](#set-annotation-features)
-    * [Create a tuple](#create-a-tuple)
+  * [Create a tuple](#create-a-tuple)
 
 
 # Introduction
@@ -200,7 +200,7 @@ named `LAYER`.
 This action adds features specified by `FEATURES` to all annotations in
 the group or match.
 
-### Create a tuple
+## Create a tuple
 
 ```xml
 <createTuple relation="RELATION" arguments="ARGS" features="FEATURES"/>

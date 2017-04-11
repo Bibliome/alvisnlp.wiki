@@ -24,7 +24,7 @@ for fn in argv[1:]:
         if not echo:
             echo = True
             lines.append(line)
-        level = len(m.group('level'))
+        level = (len(m.group('level')) - 1)
         title = m.group('title')
         anchor, _ = NONLETTER.subn('', title)
         anchor = anchor.lower().replace(' ', '-')
@@ -33,7 +33,7 @@ for fn in argv[1:]:
     f = open(fn, 'w')
     f.write('# Table of Contents\n\n')
     for level, title, anchor in headers:
-        f.write('%s [%s](#%s)\n' % (('*'*level), title, anchor))
+        f.write('%s* [%s](#%s)\n' % (('  '*level), title, anchor))
     f.write('\n\n')
     for line in lines:
         f.write('%s\n' % line)

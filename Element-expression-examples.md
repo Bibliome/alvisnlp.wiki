@@ -17,7 +17,7 @@
 
 The type of the expected kind of context element is given between
 brackets in the example title. For detailed information on all the
-expression parts, you may refer to \[\[Element Expression\]\].
+expression parts, you may refer to \[\[Element expression\]\].
 
 # Sections in the corpus \[corpus\]
 

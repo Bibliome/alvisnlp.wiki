@@ -49,7 +49,7 @@
     * [Tuple arguments](#tuple-arguments)
     * [Reverse tuple lookup](#reverse-tuple-lookup)
     * [Annotation siblings](#annotation-siblings)
-  * [Side-effect expressions](#sideeffect-expressions)
+  * [Side-effect expressions](#side-effect-expressions)
     * [Element creation](#element-creation)
     * [Set argument](#set-argument)
     * [Set feature](#set-feature)

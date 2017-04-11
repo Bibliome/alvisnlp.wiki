@@ -4,7 +4,8 @@ from sys import argv
 import re
 
 HEADER = re.compile(r'^(?P<level>[#]+)\s+(?P<title>.*)$')
-NONLETTER = re.compile(r'[^\w ]+')
+NONLETTER = re.compile(r'[^\w -]+')
+EXTLINK = re.compile(r'\[([^\]]*)\]\([^)]*\)')
 
 for fn in argv[1:]:
     f = open(fn)
@@ -25,9 +26,8 @@ for fn in argv[1:]:
             echo = True
             lines.append(line)
         level = (len(m.group('level')) - 1)
-        title = m.group('title')
-        anchor, _ = NONLETTER.subn('', title)
-        anchor = anchor.lower().replace(' ', '-')
+        title = EXTLINK.sub('\\1', m.group('title'))
+        anchor = NONLETTER.sub('', title).lower().replace(' ', '-')
         headers.append((level, title, anchor))
     f.close()
     f = open(fn, 'w')

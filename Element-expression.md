@@ -7,9 +7,9 @@ shares a lot of common points with XPath, so if you are, or become,
 familiar with XPath, then good for you. You may find the following pages
 also useful:
 
--   \[\[Element Expression Examples\]\] contains several examples of
+-   [[Element Expression Examples]] contains several examples of
     expressions in increasing order of trickiness;
--   \[\[Shell\]\] describes the AlvisNLP/ML Shell that you can use to
+-   [[Shell]] describes the AlvisNLP/ML Shell that you can use to
     train yourself to write expressions.
 
 # Context Element
@@ -77,29 +77,27 @@ computed using the following type coercion rules:
 
 Some expressions have specific coercion rules.
 
-Operator precedence and associativity
--------------------------------------
+# Operator precedence and associativity
 
 The following operators are listed in descending order of precedence.
 The precedence can be overriden with parentheses.
 
-  -------------------------------------- -----------------
-  **Operators**                          **Associative**
-  `if then else`                         no
-  `or`                                   yes
-  `and`                                  yes
-  `not`                                  no
-  `== != < > <= >= ?= ^= =^ =~ in any`   no
-  `^`                                    yes
-  `+ -`                                  yes
-  `* / %`                                yes
-  unary `-`                              no
-  pipe                                   yes
-  `.`                                    yes
-  -------------------------------------- -----------------
+| **Operators**                        | **Associative**
+|--------------------------------------|-----------------
+| `if then else`                       | no
+| `or`                                 | yes
+| `and`                                | yes
+| `not`                                | no
+| `== != < > <= >= ?= ^= =^ =~ in any` | no
+| `^`                                  | yes
+| `+ -`                                | yes
+| `* / %`                              | yes
+| unary `-`                            | no
+| pipe                                 | yes
+| `.`                                  | yes
 
-Syntax for names
-----------------
+
+# Syntax for names
 
 Some expressions require a name (feature key or layer name for
 instance). Names are single quote character sequences. The quotes can be
@@ -107,122 +105,104 @@ omitted if all the following conditions are met:
 
 -   all characters are alphabetic (`A-Za-z`) or undescore (`_`)
 -   the name is different from any reserved word:\
-    |`after`|\
-    |`and`|\
-    |`any`|\
-    |`arg`|\
-    |`args`|\
-    |`before`|\
-    |`boolean`|\
-    |`contents`|\
-    |`corpus`|\
-    |`delete`|\
-    |`document`|\
-    |`documents`|\
-    |`double`|\
-    |`elements`|\
-    |`else`|\
-    |`end`|\
-    |`false`|\
-    |`feat`|\
-    |`fun`|\
-    |`if`|\
-    |`in`|\
-    |`int`|\
-    |`inside`|\
-    |`layer`|\
-    |`length`|\
-    |`not`|\
-    |`new`|\
-    |`or`|\
-    |`outside`|\
-    |`overlapping`|\
-    |`relation`|\
-    |`relations`|\
-    |`section`|\
-    |`sections`|\
-    |`span`|\
-    |`start`|\
-    |`string`|\
-    |`then`|\
-    |`true`|\
-    |`tuples`|
+
+```
+after and any arg args before boolean contents corpus delete document documents double elements else end false feat fun if in int inside layer length not new or outside overlapping relation relations section sections span start string then true tuples
+```
 
 Note that names and keywords are case-sensitive. All keywords are all
 lowercase.
 
-Expression reference
---------------------
+# Construct reference
 
 In the following sections each available expression is described. The
-usage of the expression is given in preformatted paragraphs with the
+usage of the expression is given in code blocks with the
 following conventions:
 
-      EXPR         uppercase words are variable parts of the expression construct, they are meant to be replaced either by sub-expressions, names or constants
-      layer        lowercase words are keywords
-      ( ) . + :    all other sylmbols are operators, parenthes or a column, they are part of the expression syntax
+```
+EXPR         uppercase words are variable parts of the expression construct, they are meant to be replaced either by sub-expressions, names or literals
+layer        lowercase words are keywords
+( ) . + :    all other symbols are operators, parentheses or a column, they are part of the expression syntax
+```
 
 If there is a preferred type for the expression, then this type is
 specified between brackets in the expression name.
 
-#### Boolean constant \[boolean\]
+## Boolean literal \[boolean\]
 
-      false
-      true
+```
+false
+true
+```
 
-#### Integer constant \[integer\]
+## Integer literal \[integer\]
 
-      [0-9]+
+```
+[0-9]+
+```
 
-#### Double constant \[double\]
+## Double literal \[double\]
 
-      ([0-9]*\.)?[0-9]+
+```
+([0-9]*\.)?[0-9]+
+```
 
-#### String constants \[string\]
+## String literal \[string\]
 
-      "..."
+```
+"..."
+```
 
 String constants are double quoted character sequences. The usual Java
 escape sequences apply.
 
-#### Boolean operators \[boolean\]
+## Boolean operators \[boolean\]
 
-      LEFT and RIGHT
-      LEFT or RIGHT
-      not EXPR
+```
+LEFT and RIGHT
+LEFT or RIGHT
+not EXPR
+```
 
-`LEFT`, `RIGHT` and `EXPR` are evaluated as booleans with the same
-context element.\
+`LEFT`, `RIGHT` and `EXPR` are evaluated as boolean with the same
+context element.
 Binary boolean operator evaluation is short-circuited.
 
-#### General comparison \[boolean\]
+## General comparison \[boolean\]
 
-      LEFT == RIGHT
-      LEFT != RIGHT
+```
+LEFT == RIGHT
+LEFT != RIGHT
+```
 
 `LEFT` and `RIGHT` are evaluated as the same type with the same context
 element. If `LEFT` is an expression of scalar type, then its type is
 used. Otherwise, the type of `RIGHT` is used.
 
-#### Number comparison \[boolean\]
+## Number comparison \[boolean\]
 
-      LEFT < RIGHT
-      LEFT > RIGHT
-      LEFT <= RIGHT
-      LEFT >= RIGHT
+```
+LEFT < RIGHT
+LEFT > RIGHT
+LEFT <= RIGHT
+LEFT >= RIGHT
+```
 
 `LEFT` and `RIGHT` are evaluated as doubles using the same context
 element.
 
-#### String comparison \[boolean\]
+## String comparison \[boolean\]
 
-      LEFT ?= RIGHT
-      LEFT ^= RIGHT
-      LEFT =^ RIGHT
+```
+LEFT ?= RIGHT
+LEFT ^= RIGHT
+LEFT =^ RIGHT
+```
 
 `LEFT` and `RIGHT` are evaluated as strings using the same context
-element.\
-Meaning of operators:\
+element.
+Meaning of operators:
+
 |`?=`|contains|\
 |`^=`|starts with|\
 |`=^`|ends with|

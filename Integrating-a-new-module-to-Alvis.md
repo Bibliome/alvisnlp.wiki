@@ -16,6 +16,7 @@ For the module to an valid module, you must use conventional Java annotations, t
 ```
 @AlvisNLPModule
 public class MyModule extends CorpusModule<ResolvedObjects> {
+    private AParamType nameOfAParam;
 
     @Override
     public void process(ProcessingContext<Corpus> ctx, Corpus corpus) throws ModuleException {

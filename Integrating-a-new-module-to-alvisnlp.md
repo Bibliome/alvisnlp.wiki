@@ -3,7 +3,7 @@ This chapter presents elements and conventions to implement a valid module and t
 
 The two minimum components to create a module are a **module class** \(a Java Class\) and a **module description** \(a XML file\). The module class contains the implementation of the module and the module description contains the documentation about the module and its parameters. The class file must be present into a source folder \(`src/main/java/*`\) and the description file must be present into a resource folder \(`src/main/resources/*`\), as shown in the example bellow.
 
-[[assets/module_folder.png|width=300px|align=center]]
+[[assets/module_folder.png|width=700px|align=center]]
 
 
 ### Implement the Module Java Class

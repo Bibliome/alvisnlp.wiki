@@ -4,7 +4,7 @@ This chapter presents elements and conventions to implement a valid module and t
 The two minimum components to create a module are a **module class** \(a Java Class\) and a **module description** \(a XML file\). The module class contains the implementation of the module and the module description contains the documentation about the module and its parameters. The class file must be present into a source folder \(`src/main/java/*`\) and the description file must be present into a resource folder \(`src/main/resources/*`\), as shown in the example bellow.
 
 [[assets/module_folder.png|width=300px|align=center]]
-*Fig 1. Example  of module source folder*
+
 
 ### Implement the Module Java Class
 As shown in the following Skeleton, the module class extends a Java Class named [`CorpusModule`](### Corpus Class). The main method of the module class is `process` whose arguments are the [`ProcessingContext<Corpus>`](processingcontext) and [`Corpus`](#corpus) objects. The `ProcessingContext<Corpus>` object allows to access the context of the execution i.e. log and system settings. `Corpus` corresponds to the [internal data structure](alvis_internal_data_model.md) of alvisnlp, it contains the main input and output data to be processed by the module. You must implement the task/instructions of the module into the `process` method, by accessing the input data from the  `Corpus` object and writing the outputs into the same `Corpus` object. 
@@ -56,7 +56,7 @@ $mvn compile
 
 After compilation the module is recognized and packaged into alvisnlp. What happened during compilation? The first thing is recognition of the module and its parameters from the Java annotations. Consistency verification is also done before generation of the module' resources. 
 
-# > If you went know more about the annotation processor see the AlvisNLPAnnotationProcessor class. The compilation # process is configured in the [pom file](https://github.com/Bibliome/alvisnlp/blob/master/bibliome/pom.xml).
+[COMMENT]:  If you went know more about the annotation processor see the AlvisNLPAnnotationProcessor class. The compilation process is configured in the [pom file](https://github.com/Bibliome/alvisnlp/blob/master/bibliome/pom.xml).
  
 
-#  [COMMENT]: AlvisNLPAnnotationProcessor
+[COMMENT]: AlvisNLPAnnotationProcessor

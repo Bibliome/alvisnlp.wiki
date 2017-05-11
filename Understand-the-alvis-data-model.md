@@ -12,11 +12,11 @@ The data structure provides elements that hold the typical information about tex
 * **Annotations and Tuples** contain respectivelly information on text tokens and links between several tokens or between elements. An annotation delimits a token in a text with start and end coordonates. A tuples groups all elements (e.g., annotations, relations) that have link each other. Each tuple express a link that is composed of the role of the link and the element concerned by the link.
 * **Features** contain information about tags, labels, categories, etc. of an element. Features are ```(key, value)``` variable pairs, where the content of variable ```key```  is associated to the content of variable ```value```. Each element _Corpus_, _Document_, _Section_, _Annotation_ or _Tuples_ has _Features_. The following example illustrate the usage of the features.
 
-* * This feature  ```("set", "Test")```, where ```key="set"``` and ```value="Test"``` can be used to tell that a corpus is test set corpus.
+  * This feature  ```("set", "Test")```, where ```key="set"``` and ```value="Test"``` can be used to tell that a corpus is test set corpus.
  
-* * This  feature  ```("pos", "NN")```, where ```key="pos"``` and ```value="NN"``` can be used to set the part-of-speech of an annotation.
+  * This  feature  ```("pos", "NN")```, where ```key="pos"``` and ```value="NN"``` can be used to set the part-of-speech of an annotation.
  
-* * This  feature  ```("type", "Protein")```, where ```key="type"``` and ```value="Protein"``` can be used to set a named-entity.
+  * This  feature  ```("type", "Protein")```, where ```key="type"``` and ```value="Protein"``` can be used to set a named-entity.
 
 
 

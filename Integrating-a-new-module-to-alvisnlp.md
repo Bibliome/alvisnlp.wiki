@@ -56,7 +56,7 @@ $mvn compile
 
 After compilation the module is recognized and packaged into alvisnlp. What happened during compilation? The first thing is recognition of the module and its parameters from the Java annotations. Consistency verification is also done before generation of the module' resources. 
 
-[COMMENT]:  If you went know more about the annotation processor see the AlvisNLPAnnotationProcessor class. The compilation process is configured in the [pom file](https://github.com/Bibliome/alvisnlp/blob/master/bibliome/pom.xml).
+<!--  If you went know more about the annotation processor see the AlvisNLPAnnotationProcessor class. The compilation process is configured in the [pom file](https://github.com/Bibliome/alvisnlp/blob/master/bibliome/pom.xml).
  
 
-[COMMENT]: AlvisNLPAnnotationProcessor
+[COMMENT]: AlvisNLPAnnotationProcessor -->

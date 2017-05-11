@@ -1,5 +1,5 @@
 # Create a new module 
-This chapter presents the elements and conventions required to implement a valid Alvis module.
+This chapter presents the elements and conventions required to implement a valid Alvis module and add it to Alvis.
 
 The minimal  components required to create a module are a **module class** \(a Java Class\) and a **module description** \(a XML file\). The module class contains the implementation of the module and the module description contains the documentation about the module and its parameters. The class file must be present into source forder \(`src/main/java/*`\) and the description file must be present into resource folder \(`src/main/resources/*`\), as shown in the exemple of the figure bellow.
 
@@ -42,7 +42,7 @@ public class MyModule extends CorpusModule<ResolvedObjects> {
 ### Declare the Module XML Description
 The module description is partially generated from the module Class. By convention, its name correponds to the name of the module class with the `Doc` string appended \(e.g., for `MyModule.java),`the name of the module description is `MyModuleDoc.xml`\). You must complete the description taking care of providing information needed to understand the module. An example of a module description is available [here](https://github.com/Bibliome/alvisnlp/blob/master/bibliome/src/main/resources/org/bibliome/alvisnlp/modules/compare/CompareElementsDoc.xml).
 
-### Integrate the module source to AlvisNLP {#alvis-module-loading-and-execution}
+### Integrate the module source to AlvisNLP
 We now present how the module is integrated into AlvisNLP. First, you must add the module source to the [Alvis source here](https://github.com/Bibliome/alvisnlp/tree/master/bibliome/src/main). The module source will be localized into a maven project that only contains libraries of alvis modules. One way to add the module source is to checkout the Alvis source and copy the module source as follow.
 ```
 $git clone https://github.com/Bibliome/alvisnlp.git

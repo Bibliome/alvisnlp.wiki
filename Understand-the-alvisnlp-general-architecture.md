@@ -1,6 +1,7 @@
-Alvis is composed of two principal level, alvisnlp-core and alvisnlp-bibliome.
+Alvisnlp is composed of two principal level, alvisnlp-core and alvisnlp-bibliome.
 
-![](/assets/architecture.png)
+
+[[assets/architecture.png|width=700px|align=center]]
 
 
 

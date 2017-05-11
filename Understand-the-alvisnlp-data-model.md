@@ -2,7 +2,7 @@
 The data structure is responsible of holding corpus contents that are consumed, processed and produced by a sequence of Alvis modules. It is seen as a global shared variable on which each primitive module read its input data and write its output data.
 
 
-The data structure provides elements that hold the typical information on textual articles  (_Corpus_, _Document_ and _Section_). It also provides elements that capture  annotations, events and features (_Annotations_, _Tuples_ and _Features_) and containers consisting of _Layers_ and _Relation_ allow to group the information about the elements. The following figure presents an abstraction of the elements and their composition.
+The data structure provides elements that hold the typical information on textual articles  (_Corpus_, _Document_ and _Section_). It also provides elements to contain annotations, events and features (_Annotations_, _Tuples_ and _Features_) and containers consisting of _Layers_ and _Relation_ allow to group information about the elements. The following figure presents an UML-like abstraction of the elements and their composition.
 
 
 [[assets/alvis_data_model.png|width=700px|align=center]]

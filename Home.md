@@ -1,10 +1,7 @@
 # Welcome to the Alvis Guidelines
 
-AlvisNLP is a processing...
-
-The following documents are provided :
 * Play with the Alvis enigne
-* Understand the Alvis Architecture
-* Undertand the Alvis Data Model
-* [Integrate a new module to Alvis](/alvis_module_integration.md)
-* Define and run Alvis Plans
+* AlvisNLP/ML Architecture
+* AlvisNLP/ML Data Model
+* How to create a new module
+* AlvisNLP Plans

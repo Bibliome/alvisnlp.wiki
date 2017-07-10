@@ -3,7 +3,7 @@
 ## User guides
 
 * [[How to write a plan]]
-* [[AlvisNLP/ML Data model]]
+* [[AlvisNLP/ML data model]]
 * [[Element expression examples]] and [[reference|Element expression reference]]
 * [[Element classifier recipes]]
 * [[Pattern matcher]]

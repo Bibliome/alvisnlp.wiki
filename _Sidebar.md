@@ -1,4 +1,4 @@
-# AlvisNLP/ML Wiki
+# [[AlvisNLP/ML Wiki|Home]]
 
 ## User guides
 

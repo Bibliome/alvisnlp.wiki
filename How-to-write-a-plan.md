@@ -10,6 +10,7 @@
   * [Expression](#expression)
   * [Arrays](#arrays)
   * [Mappings](#mappings)
+  * [Complex types](#complex-types)
 * [Sequences](#sequences)
   * [Plan-level parameters](#plan-level-parameters)
 * [More on parameters](#more-on-parameters)
@@ -144,23 +145,33 @@ innermost existing ancestor must be a writable directory\
 
 `Expression` parameters are evaluated only when the module is
 processing. Expressions allow to set values that depend on the state of
-the corpus. The value of the tag must follow the [[Element Expression]].
+the corpus. The value of the tag must follow the element expression syntax.
+See [[Element expression examples]] and [[Element expression reference]].
+
 
 ## Arrays
 
 Array parameter types can be recognized by a pair of brackets at the end
 of the type (`[]`). An array value is a sequence of values of the same
-type. You can either specify the values separated with commas (`,`), or
-each inside an enclosed tag (of arbitrary name).
+type. You can either specify the elements separated with commas (`,`), or
+each element inside an enclosed tag (of arbitrary name).
+
+The parameter tag may specify an alternate separator character with the `separator` attribute.
 
 ## Mappings
 
 Mapping parameter types map strings to values, where all values of the
 mapping are of the same type. The mapping can be specified by separating
-each entry by commas (`,`), and by separating the key from the value
+each entry with commas (`,`), and by separating the key from the value
 with an equal sign (`=`). Alternatively each entry can be specified with
 a tag, whose name is the entry key, end the contents is converted into a
 value.
+
+The parameter tag may specify an alternate separator character with the `separator` attribute, and an alternate key-value separator with the `qualifier` attribute.
+
+## Complex types
+
+Some modules accept parameters with more complex and composite types. Refer to the documentation in the converter reference.
 
 # Sequences
 

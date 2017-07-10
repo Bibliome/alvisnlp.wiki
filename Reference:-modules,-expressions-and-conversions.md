@@ -20,7 +20,7 @@ The whole reference is available through the *Bibliome* deployment of the web in
 
 ### Conversions
 
-#### List parameter types
+#### List parameter types
 
 `alvisnlp -supportedConversions`
 

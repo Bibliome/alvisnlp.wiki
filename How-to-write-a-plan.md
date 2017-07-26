@@ -1,3 +1,29 @@
+# Table of Contents
+
+> * [The basics](#The-basics-1)
+> * [Parameter value conversion](#Parameter-value-conversion-1)
+>   * [[String]](#[String]-1)
+>   * [[Integer]](#[Integer]-1)
+>   * [[Boolean]](#[Boolean]-1)
+>   * [[SourceStream]](#[SourceStream]-1)
+>   * [[File]](#[File]-1)
+>   * [[Expression]](#[Expression]-1)
+>   * [Arrays](#Arrays-1)
+>   * [Mappings](#Mappings-1)
+>   * [Complex types](#Complex-types-1)
+> * [Sequences](#Sequences-1)
+>   * [Plan-level parameters](#Plan-level-parameters-1)
+> * [More on parameters](#More-on-parameters-1)
+> * [Command-line control](#Command-line-control-1)
+>   * [`-param`](#-param-1)
+>   * [`-xparam`](#-xparam-1)
+>   * [`-feat`](#-feat-1)
+>   * [`-entity`](#-entity-1)
+>   * [`-environmentEntities`](#-environmentEntities-1)
+</toc>
+
+<a name="The-basics-1" />
+
 # The basics
 
 The plan file is an XML file that specifies the sequence of modules and
@@ -56,22 +82,30 @@ In this example, we set two parameters in the module `read`:
 class documentation should specify which parameters are supported, which
 are mandatory and what are the default values.
 
+<a name="Parameter-value-conversion-1" />
+
 # Parameter value conversion
 
 The type of a parameter and conversion of the contents of the tag into
 the type are documented in the module class description. In this section
 we review the most used parameter types:
 
+<a name="[String]-1" />
+
 ## [String](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.lang.String)
 
 The contents of the tag must be a character string. Leading and trailing
 whitespaces are trimmed.
+
+<a name="[Integer]-1" />
 
 ## [Integer](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.lang.Integer)
 
 The contents of the tag must be a character string. The conversion is in
 base 10, with an optional a leading sign symbol (`+` or `-`). Leading
 and trailing whitespaces are trimmed.
+
+<a name="[Boolean]-1" />
 
 ## [Boolean](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.lang.Boolean)
 
@@ -85,6 +119,8 @@ The contents of the tag must be a character string.
 
 Leading and trailing whitespaces are trimmed.
 
+<a name="[SourceStream]-1" />
+
 ## [SourceStream](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.streams.SourceStream) and [TargetStream](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.streams.TargetStream)
 
 A `SourceStream` and `TargetStream`represents a file, a directory or an
@@ -96,6 +132,8 @@ or the standard streams (`stdin`, `stdout`, `stderr`). It also supports
 the concatenation of several resources, the specification of all files
 in a directory, with filename filters. It also supports compression
 schemes.
+
+<a name="[File]-1" />
 
 ## [File](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/java.io.File), [InputFile](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.InputFile), [InputDirectory](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.InputDirectory), [OutputDirectory](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.OutputDirectory), [OutputFile](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.OutputFile), [ExecutableFile](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/org.bibliome.util.files.ExecutableFile)
 
@@ -117,6 +155,8 @@ the type:
 innermost existing ancestor must be a writable directory\
 <sup>3</sup> if the file exists then it must be regular
 
+<a name="[Expression]-1" />
+
 ## [Expression](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/converters/alvisnlp.corpus.Expression)
 
 `Expression` parameters are evaluated only when the module is
@@ -124,6 +164,8 @@ processing. Expressions allow to set values that depend on the state of
 the corpus. The value of the tag must follow the element expression syntax.
 See [[Element expression examples]] and [[Element expression reference]].
 
+
+<a name="Arrays-1" />
 
 ## Arrays
 
@@ -133,6 +175,8 @@ type. You can either specify the elements separated with commas (`,`), or
 each element inside an enclosed tag (of arbitrary name).
 
 The parameter tag may specify an alternate separator character with the `separator` attribute.
+
+<a name="Mappings-1" />
 
 ## Mappings
 
@@ -145,9 +189,13 @@ value.
 
 The parameter tag may specify an alternate separator character with the `separator` attribute, and an alternate key-value separator with the `qualifier` attribute.
 
+<a name="Complex-types-1" />
+
 ## Complex types
 
 Some modules accept parameters with more complex and composite types. Refer to the documentation in the converter reference.
+
+<a name="Sequences-1" />
 
 # Sequences
 
@@ -194,6 +242,8 @@ In this example, all the modules specified in
 `/path/to/another/plan.xml` will process the corpus as if the plan file
 had been included.
 
+<a name="Plan-level-parameters-1" />
+
 ## Plan-level parameters
 
 You can define parameters for the whole plan, so you can set these
@@ -230,6 +280,8 @@ different modules. When importing and setting these parameters, all
 aliases will have the same value. You have no excuses left: make modular
 plans!
 
+<a name="More-on-parameters-1" />
+
 # More on parameters
 
 The parameter tag may have attributes that change the conversion:
@@ -244,10 +296,14 @@ The parameter tag may have attributes that change the conversion:
 
 More attributes may be supported for the conversion to specific types.
 
+<a name="Command-line-control-1" />
+
 # Command-line control
 
 The plan, especially parameter values, can be controlled from the
 command line.
+
+<a name="-param-1" />
 
 ## `-param`
 
@@ -260,6 +316,8 @@ module is inside a sequence, then its identifier is in the form
 The `VALUE` is a string and it is converted as if it was the contents of
 the parameter tag.
 
+<a name="-xparam-1" />
+
 ## `-xparam`
 
 alvisnlp -param MODULE PARAM XVALUE
@@ -267,6 +325,8 @@ alvisnlp -param MODULE PARAM XVALUE
 The `-xparam` option behaves the same way as `-param` but it expects an
 XML tag instead of a string value. This option is useful if you want to
 set parameters with conversion options.
+
+<a name="-feat-1" />
 
 ## `-feat`
 
@@ -276,12 +336,16 @@ The `-feat` options adds a feature pair to the corpus before the
 processing starts. Expression parameters can get the value of this
 feature to alter the behavior of the modules.
 
+<a name="-entity-1" />
+
 ## `-entity`
 
 alvisnlp -entity NAME REPLACEMENT
 
 This option defines an XML entity that is used when the plan file is
 parsed.
+
+<a name="-environmentEntities-1" />
 
 ## `-environmentEntities`
 

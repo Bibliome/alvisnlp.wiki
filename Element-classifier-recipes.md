@@ -1,3 +1,26 @@
+# Table of Contents
+
+> * [Introduction](#Introduction-1)
+> * [Overview](#Overview-1)
+> * [Target elements](#Target-elements-1)
+> * [Target examples](#Target-examples-1)
+>   * [Documents](#Documents-1)
+>   * [Annotations](#Annotations-1)
+>   * [Tuples](#Tuples-1)
+> * [Relation definition](#Relation-definition-1)
+>   * [Attributes](#Attributes-1)
+>     * [Attribute Examples](#Attribute-Examples-1)
+>       * [All-uppercase word](#All-uppercase-word-1)
+>       * [Number of words in sentence](#Number-of-words-in-sentence-1)
+>       * [POS category of word](#POS-category-of-word-1)
+>   * [Bags](#Bags-1)
+>     * [Bag examples](#Bag-examples-1)
+>       * [Document word vector](#Document-word-vector-1)
+>       * [Syntactic dependency argument](#Syntactic-dependency-argument-1)
+</toc>
+
+<a name="Introduction-1" />
+
 # Introduction
 
 This page provides pragmatic insights about the generic Weka wrapper
@@ -8,6 +31,8 @@ documentation of
 and
 [SelectingElementClassifier](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/org.bibliome.alvisnlp.modules.newclassifiers.SelectingElementClassifier).
 
+<a name="Overview-1" />
+
 # Overview
 
 1.  decide the target elements
@@ -16,6 +41,8 @@ and
 4.  training a classifier on training elements with
 `TrainingElementClassifier`
 5.  using the classifier to tag elements with `TaggingElementClassifier`
+
+<a name="Target-elements-1" />
 
 # Target elements
 
@@ -27,7 +54,11 @@ be the training set in `TrainingElementClassifier` and
 `SelectingElementClassifier`, or the elements to predict the class in
 `TaggingElementClassifier`.
 
+<a name="Target-examples-1" />
+
 # Target examples
+
+<a name="Documents-1" />
 
 ## Documents
 
@@ -45,6 +76,8 @@ documents(set == "train")
 This assumes that documents have a feature with key `set` and an
 appropriate value. For instance, this feature could have been added by
 the reader module that loaded some files into the corpus.
+
+<a name="Annotations-1" />
 
 ## Annotations
 
@@ -87,6 +120,8 @@ module:
 </ngrams>
 ```
 
+<a name="Tuples-1" />
+
 ## Tuples
 
 Why not?
@@ -121,6 +156,8 @@ not attempt to classify pairs of the same gene:
 documents.sections.relations:genePairs.tuples(args:first != args:second)
 ```
 
+<a name="Relation-definition-1" />
+
 # Relation definition
 
 Here, *relation* is used in the [meaning of
@@ -150,6 +187,8 @@ modules.
 
 The relation name is optional and doesn't actually make a difference at
 all.
+
+<a name="Attributes-1" />
 
 ## Attributes
 
@@ -210,7 +249,11 @@ type of the attribute:
 If a nominal value evaluates to a string different from all declared
 possible values then AlvisNLP/ML will issue an error.
 
+<a name="Attribute-Examples-1" />
+
 ### Attribute Examples
+
+<a name="All-uppercase-word-1" />
 
 #### All-uppercase word
 
@@ -218,6 +261,8 @@ possible values then AlvisNLP/ML will issue an error.
 <attribute name="allcaps" type="bool">@form =~ "^[A-Z]$"</attribute>
 ```
 
+
+<a name="Number-of-words-in-sentence-1" />
 
 #### Number of words in sentence
 
@@ -236,6 +281,8 @@ This assumes that words have a feature `type` indicating the word type
 (see [WoSMig annotationTypeFeature
 parameter](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/org.bibliome.alvisnlp.modules.segmig.WoSMig#annotationTypeFeature)).
 
+<a name="POS-category-of-word-1" />
+
 #### POS category of word
 
 
@@ -249,6 +296,8 @@ parameter](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/org.bibliome.a
 </attribute>
 ```
 
+
+<a name="Bags-1" />
 
 ## Bags
 
@@ -288,7 +337,11 @@ example as the context element. For each element in the result, the
 value of feature `KEY` sets or increments the corresponding
 attribute (depending on `COUNT`).
 
+<a name="Bag-examples-1" />
+
 ### Bag examples
+
+<a name="Document-word-vector-1" />
 
 #### Document word vector
 
@@ -307,6 +360,8 @@ You may generate `words.txt` with
 </vocabulary>
 ```
 
+
+<a name="Syntactic-dependency-argument-1" />
 
 #### Syntactic dependency argument
 

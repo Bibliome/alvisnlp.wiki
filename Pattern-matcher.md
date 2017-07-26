@@ -1,3 +1,24 @@
+# Table of Contents
+
+> * [Introduction](#Introduction-1)
+> * [Pattern language](#Pattern-language-1)
+>   * [Single annotation clause](#Single-annotation-clause-1)
+>   * [Sequence](#Sequence-1)
+>   * [Groups](#Groups-1)
+>   * [Union](#Union-1)
+>   * [Greedy quantifiers](#Greedy-quantifiers-1)
+>   * [Reluctant quantifiers](#Reluctant-quantifiers-1)
+>   * [Examples](#Examples-1)
+> * [Actions](#Actions-1)
+>   * [Add to layer](#Add-to-layer-1)
+>   * [Create annotation](#Create-annotation-1)
+>   * [Remove annotations](#Remove-annotations-1)
+>   * [Set annotation features](#Set-annotation-features-1)
+>   * [Create a tuple](#Create-a-tuple-1)
+</toc>
+
+<a name="Introduction-1" />
+
 # Introduction
 
 [PatternMatcher](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/PatternMatcher) is an AlvisNLP/ML module for searching sequences of
@@ -6,11 +27,15 @@ specify annotation sequence queries. It is also capable of several
 actions on matched sequences like adding annotations, removing
 annotations, setting features and adding tuples.
 
+<a name="Pattern-language-1" />
+
 # Pattern language
 
 The PatternMatcher module requires the *pattern* parameter that
 specifies an annotation sequence query. This query is written in a
 regex-like language.
+
+<a name="Single-annotation-clause-1" />
 
 ## Single annotation clause
 
@@ -24,6 +49,8 @@ the context element. This query matches any annotation for which the
 expression evaluated to `true`. Matches for this clause are always a
 single annotation.
 
+<a name="Sequence-1" />
+
 ## Sequence
 
 ```
@@ -33,6 +60,8 @@ CLAUSE1 CLAUSE2 ... CLAUSE3
 `CLAUSE1 CLAUSE2 ... CLAUSE3` are clauses (single annotation or groups).
 This searches for subsequences of annotations that match all clauses in
 the specified order.
+
+<a name="Groups-1" />
 
 ## Groups
 
@@ -48,6 +77,8 @@ quantifier to a sequence or an union.\
 The second form is a capturing group, the `NAME` can be referenced in
 PatternMatcher actions.
 
+<a name="Union-1" />
+
 ## Union
 
 ```
@@ -56,6 +87,8 @@ LEFT | RIGHT
 
 `LEFT` and `RIGHT` are clauses (single annotation or group). This
 searches for a subsequence that match either `LEFT` or `RIGHT`.
+
+<a name="Greedy-quantifiers-1" />
 
 ## Greedy quantifiers
 
@@ -82,6 +115,8 @@ integer constants.
 | `{N,}`  |  at least `N`, no upper limit |  |
 | `{,M}`  |  at most `M`, possibly 0 |  |
 
+<a name="Reluctant-quantifiers-1" />
+
 ## Reluctant quantifiers
 
 ```
@@ -96,6 +131,8 @@ CLAUSE {,M}?
 
 Reluctant quantifiers will not attempt to maximize the length of the
 match.
+
+<a name="Examples-1" />
 
 ## Examples
 
@@ -116,6 +153,8 @@ Two commas separated by one, two or three words.
 
 Apposition; note that the word between parentheses must have the same
 POS tag than the word before the opening parenthesis.
+
+<a name="Actions-1" />
 
 # Actions
 
@@ -142,6 +181,8 @@ PatternMatcher defines a reference named after for each group that
 returns the annotations matched in the corresponding group. The *match*
 reference returns all annotations of the whole match.
 
+<a name="Add-to-layer-1" />
+
 ## Add to layer
 
 ```xml
@@ -150,6 +191,8 @@ reference returns all annotations of the whole match.
 
 This action adds all annotations in the group or match into the layer
 named `LAYER`.
+
+<a name="Create-annotation-1" />
 
 ## Create annotation
 
@@ -161,6 +204,8 @@ and adds this annotation in the layer named `LAYER`.\
 Additionally it adds to this annotation the features specified by
 `FEATURES`.
 
+<a name="Remove-annotations-1" />
+
 ## Remove annotations
 
 ```xml
@@ -171,6 +216,8 @@ Additionally it adds to this annotation the features specified by
 This action removes all annotations in the group or match from the layer
 named `LAYER`.
 
+<a name="Set-annotation-features-1" />
+
 ## Set annotation features
 
 ```xml
@@ -180,6 +227,8 @@ named `LAYER`.
 
 This action adds features specified by `FEATURES` to all annotations in
 the group or match.
+
+<a name="Create-a-tuple-1" />
 
 ## Create a tuple
 

@@ -12,28 +12,28 @@
 >   * [Type coercion](#Type-coercion-1)
 > * [Syntax for names](#Syntax-for-names-1)
 > * [Construct reference](#Construct-reference-1)
->   * [Boolean literal \[boolean\]](#Boolean-literal-\[boolean\]-1)
->   * [Integer literal \[integer\]](#Integer-literal-\[integer\]-1)
->   * [Double literal \[double\]](#Double-literal-\[double\]-1)
->   * [String literal \[string\]](#String-literal-\[string\]-1)
->   * [Boolean operators \[boolean\]](#Boolean-operators-\[boolean\]-1)
->   * [General comparison \[boolean\]](#General-comparison-\[boolean\]-1)
->   * [Number comparison \[boolean\]](#Number-comparison-\[boolean\]-1)
->   * [String comparison \[boolean\]](#String-comparison-\[boolean\]-1)
->   * [String concatenation \[string\]](#String-concatenation-\[string\]-1)
+>   * [Boolean literal \boolean\](#Boolean-literal-\boolean\-1)
+>   * [Integer literal \integer\](#Integer-literal-\integer\-1)
+>   * [Double literal \double\](#Double-literal-\double\-1)
+>   * [String literal \string\](#String-literal-\string\-1)
+>   * [Boolean operators \boolean\](#Boolean-operators-\boolean\-1)
+>   * [General comparison \boolean\](#General-comparison-\boolean\-1)
+>   * [Number comparison \boolean\](#Number-comparison-\boolean\-1)
+>   * [String comparison \boolean\](#String-comparison-\boolean\-1)
+>   * [String concatenation \string\](#String-concatenation-\string\-1)
 >   * [Regexp match](#Regexp-match-1)
->   * [Arithmetic \[double\]](#Arithmetic-\[double\]-1)
->   * [Unary minus \[double\]](#Unary-minus-\[double\]-1)
->   * [Dictionary lookup \[boolean\]](#Dictionary-lookup-\[boolean\]-1)
->   * [Feature \[string\]](#Feature-\[string\]-1)
->   * [Any feature value equals \[boolean\]](#Any-feature-value-equals-\[boolean\]-1)
->   * [Annotation positions \[integer\]](#Annotation-positions-\[integer\]-1)
->   * [Element length \[integer\]](#Element-length-\[integer\]-1)
->   * [Section contents \[string\]](#Section-contents-\[string\]-1)
+>   * [Arithmetic \double\](#Arithmetic-\double\-1)
+>   * [Unary minus \double\](#Unary-minus-\double\-1)
+>   * [Dictionary lookup \boolean\](#Dictionary-lookup-\boolean\-1)
+>   * [Feature \string\](#Feature-\string\-1)
+>   * [Any feature value equals \boolean\](#Any-feature-value-equals-\boolean\-1)
+>   * [Annotation positions \integer\](#Annotation-positions-\integer\-1)
+>   * [Element length \integer\](#Element-length-\integer\-1)
+>   * [Section contents \string\](#Section-contents-\string\-1)
 >   * [Conditional](#Conditional-1)
->   * [Union \[list\]](#Union-\[list\]-1)
+>   * [Union \list\](#Union-\list\-1)
 >   * [Path](#Path-1)
->   * [Element navigation expressions \[list\]](#Element-navigation-expressions-\[list\]-1)
+>   * [Element navigation expressions \list\](#Element-navigation-expressions-\list\-1)
 >     * [Filters](#Filters-1)
 >     * [Ranges](#Ranges-1)
 >     * [Self](#Self-1)
@@ -60,6 +60,8 @@
 > * [Operator precedence and associativity](#Operator-precedence-and-associativity-1)
 </toc>
 
+
+
 <a name="Introduction-1" />
 
 # Introduction
@@ -75,6 +77,7 @@ also useful:
 expressions in increasing order of trickiness;
 -   [[Shell]] describes the AlvisNLP/ML Shell that you can use to
 train yourself to write expressions.
+
 
 <a name="Context-Element-1" />
 
@@ -97,6 +100,7 @@ instance the evaluation of a feature value expression obviously depends
 on the context element. Wherever an expression is expected, for instance
 as a module parameter, the context element sould be documented.
 
+
 <a name="Evaluation-types-1" />
 
 # Evaluation types
@@ -105,15 +109,18 @@ An expression can be evaluated as on of four types: boolean, number,
 string or element list. The evaluation type should be documented along
 with the context element.
 
+
 <a name="Scalar-types-1" />
 
 ## Scalar types
+
 
 <a name="Boolean-1" />
 
 ### Boolean
 
 The boolean type has two values: `false` and `true`.
+
 
 <a name="Double-1" />
 
@@ -122,17 +129,20 @@ The boolean type has two values: `false` and `true`.
 The double type is a double precision 64-bit floating point number (Java
 `double`).
 
+
 <a name="Integer-1" />
 
 ### Integer
 
 The integer type is a 32-bit signed integer (Java `int`).
 
+
 <a name="String-1" />
 
 ### String
 
 The string type is a 16-bit unicode character sequence (Java `String`).
+
 
 <a name="Element-list-1" />
 
@@ -141,6 +151,7 @@ The string type is a 16-bit unicode character sequence (Java `String`).
 The element list type is an ordered collection of elements. In most
 cases elements in an element list are of the same type (all Annotations
 or all Documents etc.).
+
 
 <a name="Type-coercion-1" />
 
@@ -158,6 +169,7 @@ computed using the following type coercion rules:
 | **list**   |   empty=false, otherwise true  | element count          |                         concatenation of static features   |     |
 
 Some expressions have specific coercion rules.
+
 
 
 <a name="Syntax-for-names-1" />
@@ -178,6 +190,7 @@ after and any arg args before boolean contents corpus delete document documents 
 Note that names and keywords are case-sensitive. All keywords are all
 lowercase.
 
+
 <a name="Construct-reference-1" />
 
 # Construct reference
@@ -195,7 +208,8 @@ layer        lowercase words are keywords
 If there is a preferred type for the expression, then this type is
 specified between brackets in the expression name.
 
-<a name="Boolean-literal-\[boolean\]-1" />
+
+<a name="Boolean-literal-\boolean\-1" />
 
 ## Boolean literal \[boolean\]
 
@@ -204,7 +218,8 @@ false
 true
 ```
 
-<a name="Integer-literal-\[integer\]-1" />
+
+<a name="Integer-literal-\integer\-1" />
 
 ## Integer literal \[integer\]
 
@@ -212,7 +227,8 @@ true
 [0-9]+
 ```
 
-<a name="Double-literal-\[double\]-1" />
+
+<a name="Double-literal-\double\-1" />
 
 ## Double literal \[double\]
 
@@ -220,7 +236,8 @@ true
 ([0-9]*\.)?[0-9]+
 ```
 
-<a name="String-literal-\[string\]-1" />
+
+<a name="String-literal-\string\-1" />
 
 ## String literal \[string\]
 
@@ -231,7 +248,8 @@ true
 String constants are double quoted character sequences. The usual Java
 escape sequences apply.
 
-<a name="Boolean-operators-\[boolean\]-1" />
+
+<a name="Boolean-operators-\boolean\-1" />
 
 ## Boolean operators \[boolean\]
 
@@ -245,7 +263,8 @@ not EXPR
 context element.
 Binary boolean operator evaluation is short-circuited.
 
-<a name="General-comparison-\[boolean\]-1" />
+
+<a name="General-comparison-\boolean\-1" />
 
 ## General comparison \[boolean\]
 
@@ -258,7 +277,8 @@ LEFT != RIGHT
 element. If `LEFT` is an expression of scalar type, then its type is
 used. Otherwise, the type of `RIGHT` is used.
 
-<a name="Number-comparison-\[boolean\]-1" />
+
+<a name="Number-comparison-\boolean\-1" />
 
 ## Number comparison \[boolean\]
 
@@ -272,7 +292,8 @@ LEFT >= RIGHT
 `LEFT` and `RIGHT` are evaluated as doubles using the same context
 element.
 
-<a name="String-comparison-\[boolean\]-1" />
+
+<a name="String-comparison-\boolean\-1" />
 
 ## String comparison \[boolean\]
 
@@ -289,7 +310,8 @@ element.
 | `^=` | starts with |
 | `=^` | ends with |
 
-<a name="String-concatenation-\[string\]-1" />
+
+<a name="String-concatenation-\string\-1" />
 
 ## String concatenation \[string\]
 
@@ -299,6 +321,7 @@ LEFT ^ RIGHT
 
 `LEFT` and `RIGHT` are evaluated as strings with the same context
 element.
+
 
 <a name="Regexp-match-1" />
 
@@ -320,7 +343,8 @@ of the pattern in the target.\
 If evaluated as an element list, then this expression returns an empty
 list.
 
-<a name="Arithmetic-\[double\]-1" />
+
+<a name="Arithmetic-\double\-1" />
 
 ## Arithmetic \[double\]
 
@@ -335,7 +359,8 @@ LEFT % RIGHT
 `LEFT` and `RIGHT` are both evaluated as numbers with the same context
 element.
 
-<a name="Unary-minus-\[double\]-1" />
+
+<a name="Unary-minus-\double\-1" />
 
 ## Unary minus \[double\]
 
@@ -345,7 +370,8 @@ element.
 
 `EXPR` is evaluated as a number with the same context element.
 
-<a name="Dictionary-lookup-\[boolean\]-1" />
+
+<a name="Dictionary-lookup-\boolean\-1" />
 
 ## Dictionary lookup \[boolean\]
 
@@ -360,7 +386,8 @@ file character set. If the encoding is omitted, UTF-8 is assumed.\
 The dictionary file must contain one entry per line. This expression
 returns true if and only if the dictionary contains the first operand.
 
-<a name="Feature-\[string\]-1" />
+
+<a name="Feature-\string\-1" />
 
 ## Feature \[string\]
 
@@ -374,7 +401,8 @@ If this expression is evaluated as a boolean, then it returns `true` if
 and only if the context element has a feature with key `KEY`, *even if
 the feature value is an empty string*.
 
-<a name="Any-feature-value-equals-\[boolean\]-1" />
+
+<a name="Any-feature-value-equals-\boolean\-1" />
 
 ## Any feature value equals \[boolean\]
 
@@ -387,7 +415,8 @@ element.\
 This expression returns true if at least one of the values of the
 feature with key `KEY` in the context element equals `EXPR`.
 
-<a name="Annotation-positions-\[integer\]-1" />
+
+<a name="Annotation-positions-\integer\-1" />
 
 ## Annotation positions \[integer\]
 
@@ -399,7 +428,8 @@ end
 These expressions return respectively the start and end positions if the
 context element is an annotation. Otherwise it returns `0`.
 
-<a name="Element-length-\[integer\]-1" />
+
+<a name="Element-length-\integer\-1" />
 
 ## Element length \[integer\]
 
@@ -412,7 +442,8 @@ its length.\
 If the context element is a section, then this expression returns
 returns the length of the section's contents.
 
-<a name="Section-contents-\[string\]-1" />
+
+<a name="Section-contents-\string\-1" />
 
 ## Section contents \[string\]
 
@@ -422,6 +453,7 @@ contents
 
 If the context element is a section, then this expression returns its
 contents. Otherwise the empty string is returned.
+
 
 <a name="Conditional-1" />
 
@@ -436,7 +468,8 @@ the result is, then `TRUE` is evaluated as the same type with the same
 context element. Otherwise `FALSE` is evaluated as the same type with
 the same context element.
 
-<a name="Union-\[list\]-1" />
+
+<a name="Union-\list\-1" />
 
 ## Union \[list\]
 
@@ -447,6 +480,7 @@ LEFT | RIGHT
 `LEFT` and `RIGHT` are evaluated as element lists with the same context
 element. This expression returns the concatenation of the two results.\
 Elements in the result list are not reordered. Duplicate lements remain.
+
 
 <a name="Path-1" />
 
@@ -467,7 +501,8 @@ concatenation of all successive evaluations of `RIGHT` as a string.\
 If this expression is evaluated as a list, then it returns the
 concatenation of all successive evaluations of `RIGHT` as a list.
 
-<a name="Element-navigation-expressions-\[list\]-1" />
+
+<a name="Element-navigation-expressions-\list\-1" />
 
 ## Element navigation expressions \[list\]
 
@@ -477,6 +512,7 @@ available specification.\
 A specification can be followed by filters and ranges. The order of
 filter and ranges specifies the order in which they are applied. If a
 range follows a filter, then range is applied after the filter.
+
 
 <a name="Filters-1" />
 
@@ -490,6 +526,7 @@ SPEC [ EXPR ]
 with the current element as the context element.\
 The expression returns the list of elements for which `EXPR` was
 evaluated as `true`.
+
 
 <a name="Ranges-1" />
 
@@ -518,6 +555,7 @@ their value: `-1` is the last (inclusive).\
 If the indexes are out of the list boundaries then the index is
 "cropped".
 
+
 <a name="Self-1" />
 
 ### Self
@@ -528,6 +566,7 @@ $
 
 This expression returns the context element.
 
+
 <a name="Element-corpus-1" />
 
 ### Element corpus
@@ -537,6 +576,7 @@ corpus
 ```
 
 This expression returns the currently annotated corpus.
+
 
 <a name="Element-document-1" />
 
@@ -550,6 +590,7 @@ This expression returns a singleton list containing the document to
 which the context element belongs.\
 If the context element is a document, then this document is returned.\
 If the context element is the corpus, then the empty list is returned.
+
 
 <a name="Element-section-1" />
 
@@ -565,6 +606,7 @@ If the context element is a section, then this section is returned.\
 If the context element is the corpus or a document, then the empty list
 is returned.
 
+
 <a name="Tuple-relation-1" />
 
 ### Tuple relation
@@ -576,6 +618,7 @@ relation
 If the context element is a tuple, then this element returns a singleton
 list with the relation to which the tuple belongs. Otherwise it returns
 the empty list.
+
 
 <a name="Corpus-documents-1" />
 
@@ -594,6 +637,7 @@ If the context element is not the corpus, or there is no document in the
 corpus, or there is no document with the specified identifier, then this
 expression returns an empty list.
 
+
 <a name="Document-sections-1" />
 
 ### Document sections
@@ -610,6 +654,7 @@ sections of the document.\
 If the context element is not a document, or there is no section in the
 document, or there is no section with the specified name, then this
 expression returns the empty list.
+
 
 <a name="Section-annotations-1" />
 
@@ -632,6 +677,7 @@ list.
 In all cases, the list of annotations is sorted by standard order
 (increasing start, then decreasing end) and duplicates are removed.
 
+
 <a name="Section-relations-1" />
 
 ### Section relations
@@ -649,6 +695,7 @@ If the context element is not a section, or there is no relation in the
 section, or there is no relation with the specified name, then this
 expression returns the empty list.
 
+
 <a name="Relation-tuples-1" />
 
 ### Relation tuples
@@ -659,6 +706,7 @@ tuples
 
 If the context element is a relation, then this expression returns a
 list of all tuples of the relation. Otherwise it returns the empty list.
+
 
 <a name="Tuple-arguments-1" />
 
@@ -677,6 +725,7 @@ then this expression returns a list containg all arguments of the tuple
 If the context element is not a tuple, or the tuple has no arguments, or
 if the tuple does not have an argument with the specified role, then
 this expression returns the empty list.
+
 
 <a name="Reverse-tuple-lookup-1" />
 
@@ -700,6 +749,7 @@ regardless of the role\
 If the context element is not an annotation, or the section does not
 contain a relation with the specified name, then this expression
 returns the empty list.
+
 
 <a name="Annotation-siblings-1" />
 
@@ -731,6 +781,7 @@ have a layer with the specified name, then this expression returns the
 empty list.\
 In all cases, the returned list is sorted in standard order.
 
+
 <a name="Side-effect-expressions-1" />
 
 ## Side-effect expressions
@@ -738,6 +789,7 @@ In all cases, the returned list is sorted in standard order.
 Side-effect expressions affect the corpus data structure. Only some
 modules allow actions inside an expression; refer to the module
 documentation.
+
 
 <a name="Element-creation-1" />
 
@@ -776,6 +828,7 @@ with the specified positions, then adds it to the specified layer.\
 annotations of the same section in `ANNOTATIONS`, then adds it to the
 specified layer.
 
+
 <a name="Set-argument-1" />
 
 ### Set argument
@@ -792,6 +845,7 @@ annotation, then this expression does nothing.\
 This expression always return the context element, so different
 arguments can be chained by paths.
 
+
 <a name="Set-feature-1" />
 
 ### Set feature
@@ -806,6 +860,7 @@ context element.\
 This expression always return the context element, so different
 arguments can be chained by paths.
 
+
 <a name="Delete-element-1" />
 
 ### Delete element
@@ -816,6 +871,7 @@ delete
 
 This expression deletes the context element. The deletion is permanent.
 The corpus cannot be deleted.
+
 
 <a name="Add-to-layer-1" />
 
@@ -828,6 +884,7 @@ add : NAME
 If the context element is an annotation, then this expression adds it to
 the layer named `NAME`.
 
+
 <a name="Remove-from-layer-1" />
 
 ### Remove from layer
@@ -839,6 +896,7 @@ remove : NAME
 If the context element is an annotation, then this expression removes it
 from the layer named `NAME`.
 
+
 <a name="Library-function-call-1" />
 
 ## Library function call
@@ -847,6 +905,7 @@ lib : FTOR1 : ... : FTORn ( ARG1 , ... , ARGm )
 
 This expression calls a library function with arguments `ARG1`, ...,
 `ARGm`.
+
 
 
 

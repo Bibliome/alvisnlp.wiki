@@ -6,6 +6,8 @@
 >   * [Integrate the module source to alvisnlp](#Integrate-the-module-source-to-alvisnlp-1)
 </toc>
 
+
+
 <a name="Create-a-module-1" />
 
 # Create a module
@@ -14,6 +16,7 @@ This chapter presents elements and conventions to implement a valid module and t
 The two minimum components to create a module are a **module class** \(a Java Class\) and a **module description** \(a XML file\). The module class contains the implementation of the module and the module description contains the documentation about the module and its parameters. The class file must be present into a source folder \(`src/main/java/*`\) and the description file must be present into a resource folder \(`src/main/resources/*`\), as shown in the example bellow.
 
 [[assets/module_folder.png|width=700px|align=center]]
+
 
 
 <a name="Implement-the-Module-Java-Class-1" />
@@ -52,10 +55,12 @@ public class MyModule extends CorpusModule<ResolvedObjects> {
 
 > Most of the time the module class requires just to extend the [`CorpusModule`](#corpusmodule), however it can extends or implements other interfaces and classes for specific needs \(see here for the details\).
 
+
 <a name="Declare-the-Module-XML-Description-1" />
 
 ## Declare the Module XML Description
 The module description is partially generated from the module Class implementation. By convention, its name corresponds to the name of the module class with the `Doc` string appended \(e.g., for `MyModule.java),`the name of the module description is `MyModuleDoc.xml`\). You must complete the description taking care of providing information needed to understand the module. An example of a module description is available [here](https://github.com/Bibliome/alvisnlp/blob/master/bibliome/src/main/resources/org/bibliome/alvisnlp/modules/compare/CompareElementsDoc.xml).
+
 
 <a name="Integrate-the-module-source-to-alvisnlp-1" />
 

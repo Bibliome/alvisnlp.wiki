@@ -19,6 +19,8 @@
 >       * [Syntactic dependency argument](#Syntactic-dependency-argument-1)
 </toc>
 
+
+
 <a name="Introduction-1" />
 
 # Introduction
@@ -31,6 +33,7 @@ documentation of
 and
 [SelectingElementClassifier](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/org.bibliome.alvisnlp.modules.newclassifiers.SelectingElementClassifier).
 
+
 <a name="Overview-1" />
 
 # Overview
@@ -41,6 +44,7 @@ and
 4.  training a classifier on training elements with
 `TrainingElementClassifier`
 5.  using the classifier to tag elements with `TaggingElementClassifier`
+
 
 <a name="Target-elements-1" />
 
@@ -54,9 +58,11 @@ be the training set in `TrainingElementClassifier` and
 `SelectingElementClassifier`, or the elements to predict the class in
 `TaggingElementClassifier`.
 
+
 <a name="Target-examples-1" />
 
 # Target examples
+
 
 <a name="Documents-1" />
 
@@ -76,6 +82,7 @@ documents(set == "train")
 This assumes that documents have a feature with key `set` and an
 appropriate value. For instance, this feature could have been added by
 the reader module that loaded some files into the corpus.
+
 
 <a name="Annotations-1" />
 
@@ -120,6 +127,7 @@ module:
 </ngrams>
 ```
 
+
 <a name="Tuples-1" />
 
 ## Tuples
@@ -156,6 +164,7 @@ not attempt to classify pairs of the same gene:
 documents.sections.relations:genePairs.tuples(args:first != args:second)
 ```
 
+
 <a name="Relation-definition-1" />
 
 # Relation definition
@@ -187,6 +196,7 @@ modules.
 
 The relation name is optional and doesn't actually make a difference at
 all.
+
 
 <a name="Attributes-1" />
 
@@ -249,9 +259,11 @@ type of the attribute:
 If a nominal value evaluates to a string different from all declared
 possible values then AlvisNLP/ML will issue an error.
 
+
 <a name="Attribute-Examples-1" />
 
 ### Attribute Examples
+
 
 <a name="All-uppercase-word-1" />
 
@@ -260,6 +272,7 @@ possible values then AlvisNLP/ML will issue an error.
 ```xml
 <attribute name="allcaps" type="bool">@form =~ "^[A-Z]$"</attribute>
 ```
+
 
 
 <a name="Number-of-words-in-sentence-1" />
@@ -281,6 +294,7 @@ This assumes that words have a feature `type` indicating the word type
 (see [WoSMig annotationTypeFeature
 parameter](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/org.bibliome.alvisnlp.modules.segmig.WoSMig#annotationTypeFeature)).
 
+
 <a name="POS-category-of-word-1" />
 
 #### POS category of word
@@ -295,6 +309,7 @@ parameter](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/org.bibliome.a
 <value>D</value>
 </attribute>
 ```
+
 
 
 <a name="Bags-1" />
@@ -337,9 +352,11 @@ example as the context element. For each element in the result, the
 value of feature `KEY` sets or increments the corresponding
 attribute (depending on `COUNT`).
 
+
 <a name="Bag-examples-1" />
 
 ### Bag examples
+
 
 <a name="Document-word-vector-1" />
 
@@ -359,6 +376,7 @@ You may generate `words.txt` with
 <outFile>words.txt</outFile>
 </vocabulary>
 ```
+
 
 
 <a name="Syntactic-dependency-argument-1" />

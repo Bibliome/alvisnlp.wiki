@@ -1,18 +1,3 @@
-# Table of Contents
-
-* [Introduction](#introduction)
-* [Sections in the corpus \[corpus\]](#sections-in-the-corpus-corpus)
-* [Abstract sections \[corpus\]](#abstract-sections-corpus)
-* [Abstract sections in the test set \[corpus\]](#abstract-sections-in-the-test-set-corpus)
-* [Documents whose PMID is in a file \[corpus\]](#documents-whose-pmid-is-in-a-file-corpus)
-* [All genes and taxa \[section\]](#all-genes-and-taxa-section)
-* [All words included in a sentence \[annotation\]](#all-words-included-in-a-sentence-annotation)
-* [All verbs \[section\]](#all-verbs-section)
-* [All syntactic dependencies \[section\]](#all-syntactic-dependencies-section)
-* [Words that are subject \[section\]](#words-that-are-subject-section)
-* [Subject of a verb \[annotation\]](#subject-of-a-verb-annotation)
-
-
 # Introduction
 
 The type of the expected kind of context element is given between

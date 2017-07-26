@@ -1,22 +1,3 @@
-# Table of Contents
-
-* [Introduction](#introduction)
-* [Pattern language](#pattern-language)
-  * [Single annotation clause](#single-annotation-clause)
-  * [Sequence](#sequence)
-  * [Groups](#groups)
-  * [Union](#union)
-  * [Greedy quantifiers](#greedy-quantifiers)
-  * [Reluctant quantifiers](#reluctant-quantifiers)
-  * [Examples](#examples)
-* [Actions](#actions)
-  * [Add to layer](#add-to-layer)
-  * [Create annotation](#create-annotation)
-  * [Remove annotations](#remove-annotations)
-  * [Set annotation features](#set-annotation-features)
-  * [Create a tuple](#create-a-tuple)
-
-
 # Introduction
 
 [PatternMatcher](http://bibliome.jouy.inra.fr/demo/alvisnlp/api/modules/PatternMatcher) is an AlvisNLP/ML module for searching sequences of

@@ -1,27 +1,3 @@
-# Table of Contents
-
-* [The basics](#the-basics)
-* [Parameter value conversion](#parameter-value-conversion)
-  * [String](#string)
-  * [Integer](#integer)
-  * [Boolean](#boolean)
-  * [SourceStream and TargetStream](#sourcestream-and-targetstream)
-  * [File, InputFile, InputDirectory, OutputDirectory, OutputFile, ExecutableFile](#file-inputfile-inputdirectory-outputdirectory-outputfile-executablefile)
-  * [Expression](#expression)
-  * [Arrays](#arrays)
-  * [Mappings](#mappings)
-  * [Complex types](#complex-types)
-* [Sequences](#sequences)
-  * [Plan-level parameters](#plan-level-parameters)
-* [More on parameters](#more-on-parameters)
-* [Command-line control](#command-line-control)
-  * [`-param`](#-param)
-  * [`-xparam`](#-xparam)
-  * [`-feat`](#-feat)
-  * [`-entity`](#-entity)
-  * [`-environmentEntities`](#-environmententities)
-
-
 # The basics
 
 The plan file is an XML file that specifies the sequence of modules and

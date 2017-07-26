@@ -1,24 +1,3 @@
-# Table of Contents
-
-* [Introduction](#introduction)
-* [Overview](#overview)
-* [Target elements](#target-elements)
-* [Target examples](#target-examples)
-  * [Documents](#documents)
-  * [Annotations](#annotations)
-  * [Tuples](#tuples)
-* [Relation definition](#relation-definition)
-  * [Attributes](#attributes)
-    * [Attribute Examples](#attribute-examples)
-      * [All-uppercase word](#all-uppercase-word)
-      * [Number of words in sentence](#number-of-words-in-sentence)
-      * [POS category of word](#pos-category-of-word)
-  * [Bags](#bags)
-    * [Bag examples](#bag-examples)
-      * [Document word vector](#document-word-vector)
-      * [Syntactic dependency argument](#syntactic-dependency-argument)
-
-
 # Introduction
 
 This page provides pragmatic insights about the generic Weka wrapper

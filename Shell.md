@@ -1,18 +1,3 @@
-# Table of Contents
-
-* [Introduction](#introduction)
-* [How to invoke the shell](#how-to-invoke-the-shell)
-  * [The `Shell` module](#the-shell-module)
-  * [The `-shell` command line option](#the--shell-command-line-option)
-* [How to interact with the shell](#how-to-interact-with-the-shell)
-* [Shell commands](#shell-commands)
-  * [`@query`](#query)
-  * [`@move`](#move)
-  * [`@next`](#next)
-  * [`@prev`](#prev)
-  * [`@features`](#features)
-
-
 # Introduction
 
 The AlvisNLP/ML Shell is an console that allows you to evaluate
